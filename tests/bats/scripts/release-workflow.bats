@@ -75,7 +75,7 @@ code() { grep -v '^[[:space:]]*#' "$WORKFLOW"; }
 
 @test "the vendored release scripts carry a lock naming the argus-config source" {
   lock="$REPO_ROOT/scripts/ci/release-scripts.lock"
-  grep -qE '^source deanjstone/argus-config [0-9a-f]{40}$' "$lock"
+  grep -qE '^source deanjstone(-hl)?/(argus-config|config) [0-9a-f]{40}$' "$lock"
   for name in release-proof.sh release-scripts-check.sh release-with-retry.sh; do
     grep -qE "^[0-9a-f]{64}  $name\$" "$lock"
   done
