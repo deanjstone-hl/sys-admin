@@ -19,4 +19,6 @@ jobs:
       - name: Run ShellCheck
         uses: ludeeus/action-shellcheck@master
         with:
+          # v0.12.0 adds warnings this repo has not fixed yet (#27).
+          version: v0.11.0
           severity: warning
