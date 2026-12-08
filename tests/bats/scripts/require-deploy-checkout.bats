@@ -63,3 +63,17 @@ promote() {
   grep -q 'require-deploy-checkout.sh' "$REPO_ROOT/stack/install-user-units.sh"
   grep -q 'require-deploy-checkout.sh' "$REPO_ROOT/scripts/syncthing/setup-wsl2.sh"
 }
+
+@test "an owner file that vanishes after the readable test is no owner, not a failed deploy" {
+  promote HEAD
+  local lock_file="$BATS_TEST_TMPDIR/argus-deploy.lock"
+  mkdir -p "$BATS_TEST_TMPDIR/racesed"
+  printf '%s\n%s\n%s\n' 999999 0 "stale holder" > "$lock_file.owner"
+  REAL_SED="$(command -v sed)"
+  export REAL_SED
+  printf '%s\n' '#!/usr/bin/env bash' 'rm -f "$ARGUS_DEPLOY_LOCK_FILE.owner"' 'exec "$REAL_SED" "$@"' > "$BATS_TEST_TMPDIR/racesed/sed"
+  chmod +x "$BATS_TEST_TMPDIR/racesed/sed"
+  ARGUS_DEPLOY_LOCK="" ARGUS_DEPLOY_LOCK_FILE="$lock_file" PATH="$BATS_TEST_TMPDIR/racesed:$PATH" run bash "$CLONE/scripts/require-deploy-checkout.sh"
+  [ "$status" -eq 0 ]
+  [[ "$output" != *"can't read"* ]]
+}
