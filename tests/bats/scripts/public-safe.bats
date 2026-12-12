@@ -69,7 +69,14 @@ load_helpers() {
         if code "$file" | grep -oE 'secrets\.[A-Za-z0-9_]+' | grep -qvx 'secrets.GITHUB_TOKEN'; then
           echo "$name: a pull-request workflow reads a secret"; bad=1
         fi
-        if ! code "$file" | awk '/^permissions:/ { p = 1; next } p && /^  contents:/ { print; exit } p && /^[^[:space:]]/ { exit }' | grep -qx '  contents: read'; then
+        # Read-only at the top (contents: read), or nothing at the top and read-only permissions on each job.
+        top_ok=0
+        if code "$file" | awk '/^permissions:/ { p = 1; next } p && /^  contents:/ { print; exit } p && /^[^[:space:]]/ { exit }' | grep -qx '  contents: read'; then top_ok=1; fi
+        if code "$file" | grep -qx 'permissions: {}'; then
+          job_lines="$(code "$file" | awk '/^    permissions:$/ { p = 1; next } p && /^      / { print; next } { p = 0 }')"
+          if [ -n "$job_lines" ] && ! grep -qvxE '      (contents|pull-requests): read' <<< "$job_lines"; then top_ok=1; fi
+        fi
+        if [ "$top_ok" -eq 0 ]; then
           echo "$name: a pull-request workflow without top-level permissions: contents: read"; bad=1
         fi
       fi
