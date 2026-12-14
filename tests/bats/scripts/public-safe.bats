@@ -12,7 +12,7 @@
 #     reaching one);
 #   - no `pull_request_target`, no secret in a pull-request workflow beyond the read-only token;
 #   - no private value in the tree (scripts/scrub-scan.sh).
-# Workflows are read as text, as in release-workflow.bats, so no YAML parser is needed. Any
+# Workflows are read as text, so no YAML parser is needed. Any
 # value that looks private is built at run time, so this file holds none.
 
 setup() {

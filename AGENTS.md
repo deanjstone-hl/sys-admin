@@ -26,7 +26,6 @@ scripts/        — system automation (Claude Code install scripts moved to
   check-versions.sh     — report current tool versions
   check.sh              — the local check (Bats, ShellCheck, Pester), run before every push
   require-deploy-checkout.sh — guard: live installers run only at origin/deploy
-  ci/                   — vendored release scripts (synced from argus-config, never edited; release-scripts-check.sh guards them)
   syncthing/            — Syncthing setup guides and scripts
 
 skills/         — Claude Code sysadmin skills (wired into ~/.claude/skills/)
