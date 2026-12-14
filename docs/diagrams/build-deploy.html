@@ -65,11 +65,11 @@
   <div class="frame">
     <p class="eyebrow">Build and deploy</p>
     <h1>sys-admin build and deploy</h1>
-    <p class="lede">Trunk pushes are checked. Promotion releases; the owner runs the installer.</p>
+    <p class="lede">Trunk pushes are checked. A promotion runs nothing; the owner runs the installer.</p>
     <div class="scroll">
     <svg viewBox="0 0 360 474" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="deploy-title deploy-desc">
       <title id="deploy-title">sys-admin build and deploy</title>
-      <desc id="deploy-desc">A change passes the local check, goes straight to main and passes CI. The owner's Approve fast-forwards deploy, which runs the Release workflow. Nothing deploys from CI: the owner runs the installer from a checkout at deploy.</desc>
+      <desc id="deploy-desc">A change passes the local check, goes straight to main and passes CI. The owner's Approve fast-forwards deploy, which runs no workflow: the Release workflow was removed (deanjstone-hl/config#1979) and no version is cut. Nothing deploys from CI: the owner runs the installer from a checkout at deploy.</desc>
       <defs>
         <marker id="deploy-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon class="head-soft" points="0 0, 8 3, 0 6"/></marker>
       </defs>
@@ -101,15 +101,15 @@
       </g>
       <g id="step-deploy-release" class="step">
       <rect class="node" x="8" y="312" width="152" height="48" rx="6"/>
-      <text class="name" x="84" y="333">Release</text>
-      <text class="sub" x="84" y="348">gate reuses main CI, tags</text>
+      <text class="name" x="84" y="333">No workflow</text>
+      <text class="sub" x="84" y="348">no version, no tag</text>
       </g>
       <g id="step-deploy-owner" class="step">
       <rect class="node ext" x="200" y="312" width="152" height="48" rx="6"/>
       <text class="name" x="276" y="333">Owner installs</text>
       <text class="sub" x="276" y="348">from origin/deploy</text>
       </g>
-            <text class="note" x="8" y="396">CI releases but deploys nothing: the stack scripts and</text>
+            <text class="note" x="8" y="396">CI deploys and releases nothing: the stack scripts and</text>
       <text class="note" x="8" y="410">skill links run on the machine they target. Rollback is</text>
       <text class="note" x="8" y="424">a revert on main plus a promotion.</text>
             <rect class="node" x="8" y="452" width="14" height="10" rx="2"/>
@@ -124,7 +124,7 @@
       <text class="key" x="282.4" y="461">Manual</text>
     </svg>
     </div>
-    <p class="src">Sources: <code>README.md</code> (Check and push, CI and releases, Deploy and promotion), <code>.github/workflows/ci.yml</code>, <code>lint.yml</code>, <code>release.yml</code>, <code>scripts/check.sh</code>. Not drawn: the version tag and the Release test's reuse rules.</p>
+    <p class="src">Sources: <code>README.md</code> (Check and push, CI and releases, Deploy and promotion), <code>.github/workflows/ci.yml</code>, <code>lint.yml</code>, <code>scripts/check.sh</code>.</p>
   </div>
 </body>
 </html>
