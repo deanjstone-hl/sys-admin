@@ -26,7 +26,7 @@ docs/       runbooks and machine facts: backups, Bitwarden items, T3 Code on WSL
 ## Prerequisites
 
 - Developing here: `bash`, `bats`, `shellcheck`, `git`. `pwsh` (PowerShell 7) with Pester is optional locally; CI runs the Pester suite.
-- Release tooling only (runs in CI on a promotion, not locally): Node 22 and pnpm 12.13.0 (pinned in `package.json`).
+- Release tooling only (runs in CI on a promotion, not locally): Node 22 and pnpm 12.13.0 (pinned in `package.json`). pnpm's own settings, such as the dependency overrides that hold a patched transitive version (e.g. `handlebars`), live in `pnpm-workspace.yaml`: pnpm 12 no longer reads the `pnpm` field of `package.json`, and silently ignores an override left there.
 - Running the stack scripts: WSL2 Ubuntu for `*.sh`, Windows PowerShell 7 for `*.ps1`, `sudo` for apt (see the `wsl-root` skill; `sudo` cannot escalate under the `systemd --user` session).
 
 ## Check and push

@@ -1,0 +1,10 @@
+# pnpm settings (pnpm.io/settings). They live here rather than in package.json's `pnpm`
+# field, which pnpm 12 ignores (sys-admin#23: the pinned pnpm is 12.13.0).
+#
+# handlebars, pulled in transitively by semantic-release →
+# conventional-changelog-writer, is held at the first release without GHSA-8r5x-fm3f-whwj
+# (CVE-2026-106446): JavaScript injection through AST type confusion in compile, a bypass
+# of CVE-2026-33937. 4.7.10 is the first patched version. The versioned key leaves a future
+# dependent that needs handlebars 5 alone instead of forcing it back to 4.x.
+overrides:
+  "handlebars@<4.7.10": "4.7.10"
