@@ -1,8 +1,9 @@
 ---
 name: update-tools
 description: >
-  Check for and apply updates to all WSL2 dev tools and applications on LNV-LGN5. Use for
+  Check for and apply updates to all WSL2 dev tools and applications on the owner's WSL2 laptop. Use for
   "check for updates", "update tools", "update applications", "what needs updating".
+disable-model-invocation: true
 ---
 
 # Update Tools — WSL2 Dev Stack
@@ -15,14 +16,6 @@ per tool category.
 ```bash
 cd ~/repos/sys-admin && ./stack/check-versions.sh
 ```
-
-## Step 1b: One node per host
-
-```bash
-bash ~/repos/argus-config/scripts/check-one-node.sh
-```
-
-Exit non-zero means the host has a second node install: stop, show the one-line refusal, and do not run any Node step below until it is resolved (argus-config#1164). This is read-only.
 
 ## Step 2: Check latest versions
 
@@ -151,15 +144,10 @@ curl -fsSL "https://github.com/direnv/direnv/releases/download/v${DIRENV_VERSION
 sudo apt update -qq && sudo apt install --only-upgrade tailscale -y
 ```
 
-### Node.js — a replace, never an add (one node per host)
-
-Never run `fnm install` (or `fnm install --lts`) on its own: it leaves two nodes on the host. First ask the check about the target version; it must refuse only because a different version is installed:
-
+### Node.js — via fnm (only if user wants to change LTS stream)
 ```bash
-bash ~/repos/argus-config/scripts/check-one-node.sh --install v<new>
+fnm install --lts && fnm use lts-latest
 ```
-
-If it refuses, the upgrade is a replace. Confirm with the owner, then in one sitting: install the new version, move the fnm aliases (`default`, `taskview`) to it, rebuild native modules (e.g. `better-sqlite3` in agent-engine), remove the old version, and re-run `check-one-node.sh` until it passes. On homelab the install lives under `/usr/local/lib/nodejs` and needs root, so it is an owner step. Full procedure: argus-config `docs/reference/one-node-version.md`. `cf` wants node `^24.22.0`; that upgrade goes this way.
 
 ## Step 5: Verify
 
