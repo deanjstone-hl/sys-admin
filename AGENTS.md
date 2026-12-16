@@ -35,8 +35,6 @@ skills/         — Claude Code sysadmin skills (wired into ~/.claude/skills/)
   syncthing-pair    — pair a new Syncthing device
   health-check      — system health check across environments
   config-audit      — audit config drift
-  ssh-perms-check   — SSH key/config permission check (delegated to by the two above)
-  tmux-mgmt         — tmux session management
 
 docs/           — runbooks, environment state, architecture notes
 ```
@@ -60,16 +58,15 @@ the Boundary note above.
 
 ```bash
 for skill in wsl-root provision-server update-tools syncthing-pair health-check \
-             config-audit ssh-perms-check tmux-mgmt; do
+             config-audit; do
   ln -sfn ~/repos/sys-admin/skills/$skill ~/.claude/skills/$skill
 done
 ```
 
 Re-run this after adding a skill. **A skill on disk is inert until it is linked** — verify
-with `ls -l ~/.claude/skills/<name>`, not by checking the file exists. `ssh-perms-check` was
-extracted on 2026-07-11 specifically so `health-check` and `config-audit` could delegate to
-it, was left out of this loop, and so was unreachable for the next two and a half months
-while `config-audit` step 3 still said "invoke the `ssh-perms-check` skill".
+with `ls -l ~/.claude/skills/<name>`, not by checking the file exists. The SSH permission
+check is not a skill: it lives in `skills/health-check/references/ssh-permissions.md`, and
+`health-check` and `config-audit` paste its stat commands into their subagent prompts.
 
 ```bash
 # verify every skill here is actually wired
