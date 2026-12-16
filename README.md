@@ -18,7 +18,7 @@ Full rule and per-artefact table: [stack/docs/SCOPE.md](./stack/docs/SCOPE.md). 
 stack/      LGN5 dev stack: config/ (tracked tool config), install scripts, drift and version checks, docs/ (architecture, scope, ADRs)
 scripts/    check.sh (the local check), heavy-lock.sh and heavy-lock.lock (vendored from argus-config), check-versions.sh, require-deploy-checkout.sh, private-value.sh, scrub-scan.sh, ci/ (the vendored release scripts), syncthing/, owner-steps/
 skills/     Claude Code sysadmin skills: wsl-root, provision-server, update-tools, syncthing-pair,
-            health-check, config-audit, ssh-perms-check, tmux-mgmt
+            health-check (with its ssh-permissions reference), config-audit
 tests/      bats/ (bash scripts) and pester/ (PowerShell scripts)
 docs/       runbooks and machine facts: backups, Bitwarden items, T3 Code on WSL2 boot, Tailscale/Node IPv4, the public cutover
 ```
