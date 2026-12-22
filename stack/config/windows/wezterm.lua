@@ -45,7 +45,6 @@ local project_colors = {
   myargus     = '#EAB308',
   budget      = '#22C55E',
   ['kb-sync'] = '#F43F5E',
-  ['vault-sync'] = '#F43F5E', -- transitional: old name, remove at step 3
   stockade    = '#F97316',
   ['erto-apps']  = '#A855F7',
   cmdpal      = '#06B6D4',
