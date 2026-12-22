@@ -64,7 +64,7 @@ Check all known argus-managed services and timers:
 
 ```bash
 systemctl --user status agent-engine.service syncthing.service t3code.service \
-  memory-reconcile.timer kb-sync.timer vault-sync.timer 2>/dev/null | \
+  memory-reconcile.timer kb-sync.timer 2>/dev/null | \
   grep -E "●|Active:|Main PID:"
 ```
 
