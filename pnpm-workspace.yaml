@@ -13,6 +13,8 @@ overrides:
   # >= 4.0.0 < 4.3.2. 4.3.2 is the first patched version.
   "js-yaml@<4.3.2": "4.3.2"
   # cross-spawn is pulled in transitively by semantic-release → execa and related tooling.
-  # GHSA-ghv9-86vm-4v8m (CVE-2026-137199): command injection on Windows when spawning batch
-  # files, affecting >= 7.0.0 < 7.1.0. 7.1.0 is the first patched version.
-  "cross-spawn@>=7.0.0 <7.1.0": "7.1.0"
+  # GHSA-ghv9-86vm-4v8m (CVE-2026-137199, batch-file command injection), GHSA-m6qr-m48x-3xhh
+  # (CVE-2026-137198, argument injection via backslashes) and GHSA-w3gc-668g-rf8f
+  # (CVE-2026-137197, command injection for non-plain commands) affect >= 7.0.0 < 7.1.1.
+  # 7.1.1 is the first version patched for all three.
+  "cross-spawn@>=7.0.0 <7.1.1": "7.1.1"
