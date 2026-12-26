@@ -1,5 +1,7 @@
 # WSL2 Software Inventory
 
+> **Superseded** by [lgn5-service-inventory-2026-12-26.md](../../../docs/reports/lgn5-service-inventory-2026-12-26.md) (tracked by [sys-admin#14](https://github.com/deanjstone-hl/sys-admin/issues/14)). Kept as a historical record; do not update.
+
 Generated: 2026-07-16
 Machine: LNV-LGN5 (Ubuntu 24.04.4 LTS, kernel 6.6.114.1-microsoft-standard-WSL2)
 
