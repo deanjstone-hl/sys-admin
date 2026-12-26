@@ -12,3 +12,7 @@ overrides:
   # (CVE-2026-84375): maxTotalMergeKeys does not limit CPU for empty merge sources, affecting
   # >= 4.0.0 < 4.3.2. 4.3.2 is the first patched version.
   "js-yaml@<4.3.2": "4.3.2"
+  # cross-spawn is pulled in transitively by semantic-release → execa and related tooling.
+  # GHSA-ghv9-86vm-4v8m (CVE-2026-137199): command injection on Windows when spawning batch
+  # files, affecting >= 7.0.0 < 7.1.0. 7.1.0 is the first patched version.
+  "cross-spawn@>=7.0.0 <7.1.0": "7.1.0"
